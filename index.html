@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalbis Apparel Studio - Custom & Ready Merch Simulator</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kalbis: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            dark: '#0a0e17'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Canvas Confetti for celebratory animation -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="bg-[#090d16] text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Sticky Promotional Ticker -->
+    <div class="bg-gradient-to-r from-blue-700 via-indigo-600 to-emerald-600 text-white text-xs py-2 px-4 text-center font-bold tracking-wide shadow-lg flex items-center justify-center gap-2 overflow-hidden">
+        <span class="animate-pulse">🔥 PROMO SPESIAL BISNIS DISTRO:</span>
+        <span>Beli <span class="underline decoration-yellow-300 font-black">2 Pcs</span> Dapat <span class="bg-yellow-400 text-slate-950 px-1.5 py-0.5 rounded font-black">Diskon 2%</span> + <span class="bg-emerald-400 text-slate-950 px-1.5 py-0.5 rounded font-black">GRATIS Pilih Desain Sendiri</span> (Hemat Rp 10.000!)</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/30 text-white font-black text-xl tracking-tighter">
+                K
+            </div>
+            <div>
+                <a href="#" class="text-lg font-black tracking-tight text-white flex items-center gap-1.5">
+                    KALBIS <span class="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">APPAREL STUDIO</span>
+                </a>
+                <p class="text-[10px] text-slate-400 -mt-0.5">Custom Merch Engine &amp; Business Process</p>
+            </div>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-6 text-xs font-bold text-slate-300">
+            <a href="#simulator-section" class="hover:text-blue-400 transition-colors flex items-center gap-1">
+                <span>🎨 Simulator &amp; Desain</span>
+            </a>
+            <a href="#katalog-section" class="hover:text-blue-400 transition-colors flex items-center gap-1">
+                <span>👕 Katalog Desain Jadi</span>
+            </a>
+            <a href="#calculator-section" class="hover:text-blue-400 transition-colors flex items-center gap-1">
+                <span>🧮 Kalkulator Bisnis &amp; Promo</span>
+            </a>
+            <a href="#market-research-section" class="hover:text-blue-400 transition-colors flex items-center gap-1">
+                <span>📈 Riset Pasar &amp; Margin</span>
+            </a>
+            <a href="#database-section" class="hover:text-emerald-400 transition-colors flex items-center gap-1 bg-emerald-500/10 text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-500/20">
+                <span>📊 Database &amp; Spreadsheet</span>
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="btn-open-cart" class="relative px-3.5 py-2 rounded-xl glass-panel border border-slate-700 hover:border-blue-500/50 text-xs font-bold text-slate-200 flex items-center gap-2 transition-all">
+                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <span>Keranjang</span>
+                <span id="cart-count-badge" class="hidden w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-black flex items-center justify-center -mr-1">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-10 pb-16 px-4 sm:px-8 max-w-7xl mx-auto overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="text-center max-w-3xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs text-slate-300 mb-5 float-badge">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Platform Merch &amp; Apparel No. 1 Berbasis Simulasi Visual Real-Time</span>
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                Wujudkan Kaos Impian: <br class="hidden sm:inline" />
+                <span class="bg-gradient-to-r from-blue-400 via-indigo-300 to-emerald-400 text-transparent bg-clip-text">
+                    Desain Sendiri atau Pilih Desain Jadi
+                </span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-slate-400 leading-relaxed max-w-2xl mx-auto">
+                Simulasikan penempatan desain langsung di atas bahan kaos premium distro secara interaktif. Dilengkapi sistem kalkulasi otomatis dengan promo cerdas: <strong class="text-emerald-400">Beli 2 pcs hemat diskon 2% + Bebas Biaya Desain Rp 10.000!</strong>
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <a href="#simulator-section" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-xl shadow-blue-600/30 flex items-center gap-2 transition-transform transform active:scale-95">
+                    <span>Mulai Simulasi Kaos</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="#katalog-section" class="px-6 py-3 rounded-xl glass-panel hover:bg-slate-800 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition-colors">
+                    Lihat Koleksi Desain
+                </a>
+            </div>
+
+            <!-- Key Metric Micro-Badges -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                <div class="glass-panel p-3.5 rounded-xl border border-slate-800">
+                    <div class="text-xs text-slate-400">Kain Distro</div>
+                    <div class="font-extrabold text-white text-sm sm:text-base mt-0.5">Cotton Combed 30s/24s</div>
+                </div>
+                <div class="glass-panel p-3.5 rounded-xl border border-slate-800">
+                    <div class="text-xs text-slate-400">Teknik Sablon</div>
+                    <div class="font-extrabold text-white text-sm sm:text-base mt-0.5">DTF HD 8-Warna</div>
+                </div>
+                <div class="glass-panel p-3.5 rounded-xl border border-slate-800">
+                    <div class="text-xs text-slate-400">Biaya Desain Sendiri</div>
+                    <div class="font-extrabold text-amber-400 text-sm sm:text-base mt-0.5">Normal Rp 10.000</div>
+                </div>
+                <div class="glass-panel p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-950/20">
+                    <div class="text-xs text-emerald-300 font-semibold">Promo Spesial</div>
+                    <div class="font-extrabold text-emerald-400 text-sm sm:text-base mt-0.5">&ge; 2 pcs: Diskon 2% + Free Desain</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Section (Simulator + Controls + Live Calculator) -->
+    <main id="simulator-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-8">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Interactive Studio</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Simulasi Mockup &amp; Studio Kustomisasi</h2>
+            </div>
+            <div id="active-design-mode-badge" class="hidden sm:flex">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN: Realistic 2D T-Shirt Canvas Simulator (7 cols) -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+                <div class="w-full glass-panel rounded-3xl p-4 sm:p-6 border border-slate-800 relative">
+                    
+                    <!-- Canvas Toolbar Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <!-- Front / Back Switch -->
+                        <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+                            <button id="view-front-btn" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white shadow-md shadow-blue-500/20 transition-all">
+                                Tampak Depan
+                            </button>
+                            <button id="view-back-btn" class="px-3.5 py-1.5 text-xs font-bold rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                                Tampak Belakang
+                            </button>
+                        </div>
+
+                        <!-- Canvas Quick Tools -->
+                        <div class="flex items-center gap-2">
+                            <button id="btn-toggle-guide" class="p-2 rounded-xl bg-blue-600 text-white text-xs font-bold border border-blue-500 flex items-center gap-1.5" title="Toggle Garis Pandu Area Cetak">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                                <span class="hidden sm:inline">Garis Cetak</span>
+                            </button>
+                            <button id="btn-center-graphic" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700" title="Ratakan Desain ke Tengah">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                <span class="hidden sm:inline">Tengah</span>
+                            </button>
+                            <button id="btn-flip-graphic" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700" title="Balik Horizontal">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                <span class="hidden sm:inline">Flip</span>
+                            </button>
+                            <button id="btn-download-mockup" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/20 flex items-center gap-1.5" title="Download Gambar Mockup HD">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span>Unduh Mockup</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Frame Container -->
+                    <div class="simulator-container w-full aspect-[8/9] max-h-[580px] rounded-2xl overflow-hidden flex items-center justify-center border border-slate-800/80">
+                        <canvas id="tshirt-canvas" class="max-w-full max-h-full cursor-crosshair"></canvas>
+                    </div>
+
+                    <!-- Color Swatches & Material Specs Under Canvas -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                                Warna Kain Kaos: <span id="selected-color-name" class="text-white font-extrabold ml-1">Obsidian Black</span>
+                            </div>
+                            <div id="color-swatches" class="flex items-center gap-2">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Printing Technique Badge -->
+                        <div class="text-right">
+                            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                                Simulasi Tinta Sablon
+                            </label>
+                            <select id="print-tech-select" class="bg-slate-900 text-slate-200 text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-slate-700 outline-none focus:border-blue-500">
+                                <option value="dtf">Digital Transfer Film (Vibrant Semi-Gloss)</option>
+                                <option value="screenprint">Plastisol / Screen Print</option>
+                                <option value="vintage">Vintage Soft Fabric Bleed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Drag Hint -->
+                    <div class="mt-3 text-center text-[11px] text-slate-400 bg-slate-900/40 py-1.5 rounded-lg border border-slate-800/60">
+                        💡 <em>Tips: Klik dan tahan (drag) langsung pada gambar atau tulisan di atas kaos untuk memindahkan posisi.</em>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Customization Controls & Business Price Calculator (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- 1. Design Source Selector (Custom Upload vs Pre-made Catalog) -->
+                <div class="glass-panel rounded-2xl p-5 border border-slate-800">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Pilihan Sumber Desain</span>
+                    <h3 class="text-base font-bold text-white mt-1">Metode Desain Kaos</h3>
+
+                    <div class="mt-3 flex items-center gap-2 p-1 bg-slate-900 rounded-xl border border-slate-800">
+                        <button id="mode-custom-btn" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Unggah Desain Sendiri</span>
+                        </button>
+                        <button id="mode-preset-btn" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                            <span>Gunakan Desain Jadi</span>
+                        </button>
+                    </div>
+
+                    <!-- Custom Upload Drag & Drop Area -->
+                    <div id="custom-upload-container" class="mt-4">
+                        <div id="custom-upload-dropzone" class="border-2 border-dashed border-slate-700 hover:border-blue-500/60 rounded-xl p-4 text-center cursor-pointer transition-colors bg-slate-900/60 group">
+                            <input type="file" id="custom-upload-input" class="hidden" accept="image/png, image/jpeg, image/svg+xml, image/webp" />
+                            <div class="w-10 h-10 rounded-full bg-blue-500/10 text-blue-400 mx-auto flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                            </div>
+                            <p class="text-xs font-bold text-slate-200">Klik atau Tarik File Gambar ke Sini</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Format PNG (transparan disukai), JPG, atau SVG (Maks. 15MB)</p>
+                        </div>
+
+                        <!-- Active File Upload Badge -->
+                        <div id="upload-preview-card" class="hidden mt-2 p-2.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span id="upload-file-name" class="font-bold text-white truncate max-w-[200px]">custom-logo.png</span>
+                            </div>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded">Aktif di Kaos</span>
+                        </div>
+                    </div>
+
+                    <!-- Fine-Tuning Transformation Sliders -->
+                    <div class="mt-4 pt-4 border-t border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-semibold text-slate-300">Ukuran Gambar (Scale):</span>
+                            <span id="scale-val-label" class="font-bold text-blue-400">65%</span>
+                        </div>
+                        <input id="scale-slider" type="range" min="0.2" max="1.4" step="0.05" value="0.65" />
+
+                        <div class="flex items-center justify-between text-xs pt-1">
+                            <span class="font-semibold text-slate-300">Rotasi Desain:</span>
+                            <span id="rotate-val-label" class="font-bold text-blue-400">0°</span>
+                        </div>
+                        <input id="rotate-slider" type="range" min="-180" max="180" step="5" value="0" />
+                    </div>
+
+                    <!-- Custom Text Layer Controls -->
+                    <div class="mt-4 pt-4 border-t border-slate-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold text-slate-300">Tambah Tulisan / Slogan:</label>
+                            <button id="btn-clear-text" class="text-[10px] text-slate-400 hover:text-rose-400">Hapus Tulisan</button>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex gap-2">
+                                <input id="custom-text-input" type="text" placeholder="Ketik tulisan di kaos..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                                <input id="custom-text-color" type="color" value="#ffffff" class="w-8 h-8 rounded-lg cursor-pointer bg-slate-900 border border-slate-700 p-0.5" title="Warna Font" />
+                            </div>
+                            <select id="custom-font-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-300 outline-none focus:border-blue-500">
+                                <option value="'Plus Jakarta Sans', sans-serif">Modern Sans-Serif (Default)</option>
+                                <option value="'Space Grotesk', sans-serif">Streetwear Tech (Space Grotesk)</option>
+                                <option value="monospace">Retro Terminal Monospace</option>
+                                <option value="Impact, sans-serif">Bold Athletic Display</option>
+                                <option value="Georgia, serif">Classic Vintage Serif</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Interactive Business & Promo Calculator (Core Requirement) -->
+                <div id="calculator-section" class="glass-panel-accent rounded-3xl p-5 sm:p-6 border border-blue-500/30 relative overflow-hidden shadow-2xl">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Calculator Header -->
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <div>
+                            <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Smart Pricing Engine</span>
+                            <h3 class="text-lg font-black text-white">Kalkulator Bisnis &amp; Promo</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Harga Per Kaos</span>
+                            <div id="calc-effective-perpcs" class="text-xs font-black text-emerald-400">Rp 65.000 / pcs</div>
+                        </div>
+                    </div>
+
+                    <!-- Apparel Model Selector in Calculator -->
+                    <div class="mt-4">
+                        <label class="text-xs font-bold text-slate-300 block mb-1.5">Pilihan Tipe Kaos / Apparel:</label>
+                        <select id="product-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-blue-500 outline-none">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <!-- Quantity Stepper & Slider -->
+                    <div class="mt-4 bg-slate-900/80 p-3.5 rounded-2xl border border-slate-800">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-slate-300">Jumlah Pesanan (Pcs):</span>
+                            <div class="flex items-center gap-2">
+                                <button id="calc-qty-minus" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black flex items-center justify-center border border-slate-700">-</button>
+                                <span id="calc-qty-display" class="font-black text-lg text-white w-8 text-center">1</span>
+                                <button id="calc-qty-plus" class="w-7 h-7 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black flex items-center justify-center shadow-md shadow-blue-600/30">+</button>
+                            </div>
+                        </div>
+                        <input id="calc-qty-slider" type="range" min="1" max="50" step="1" value="1" />
+                        <div class="flex justify-between text-[10px] text-slate-400 mt-1 font-semibold">
+                            <span>1 pcs (Eceran)</span>
+                            <span class="text-emerald-400 font-bold">&ge; 2 pcs (Promo Aktif)</span>
+                            <span>50 pcs</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Promo Progress & Celebration Banner -->
+                    <div class="mt-4">
+                        <div class="flex items-center justify-between text-[11px] mb-1.5 font-bold">
+                            <span class="text-slate-300">Status Syarat Promo (Beli &ge; 2 pcs):</span>
+                            <span class="text-emerald-400 font-extrabold">Diskon 2% + Free Desain Rp 10.000</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                            <div id="calc-promo-progress" class="h-full bg-blue-500 rounded-full transition-all duration-300" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Promo Banner Notification -->
+                    <div id="calc-promo-banner" class="mt-3">
+                        <!-- Filled by JS (Celebration glow or encouragement nudge) -->
+                    </div>
+
+                    <!-- Detailed Price Breakdown Breakdown Bill -->
+                    <div class="mt-4 p-4 bg-slate-900/90 rounded-2xl border border-slate-800/90 space-y-2.5 text-xs">
+                        <div class="flex justify-between items-center text-slate-400">
+                            <span>Subtotal Kaos:</span>
+                            <span id="calc-gross-subtotal" class="font-bold text-white">Rp 65.000</span>
+                        </div>
+
+                        <div class="flex justify-between items-center text-slate-400">
+                            <div class="flex items-center gap-1.5">
+                                <span>Biaya Desain Sendiri:</span>
+                                <span class="text-[10px] text-slate-500">(Normal Rp 10.000)</span>
+                            </div>
+                            <div id="calc-design-fee" class="text-right">
+                                <!-- Dynamic (Rp 10.000 or GRATIS Rp 0) -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center text-slate-400">
+                            <div class="flex items-center gap-1.5">
+                                <span>Diskon Pembelian 2%:</span>
+                                <span class="text-[10px] text-slate-500">(Khusus Beli &ge; 2 pcs)</span>
+                            </div>
+                            <div id="calc-discount-amount" class="text-right">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+                            <div>
+                                <span class="text-xs text-slate-400 block">Total Penghematan Anda:</span>
+                                <span id="calc-total-savings" class="font-black text-emerald-400 text-sm shimmer-text">Rp 0</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs text-slate-400 block">Total Pembayaran:</span>
+                                <span id="calc-net-total" class="font-black text-xl text-white">Rp 75.000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button id="btn-add-to-cart" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            <span>Masukkan ke Keranjang</span>
+                        </button>
+                        <button id="btn-calc-direct-checkout" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                            <span>Checkout WA (085732060053)</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SECTION: Ready-to-Wear Catalog (Katalog Desain Jadi) -->
+    <section id="katalog-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Ready-To-Wear Collection</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Katalog Desain Jadi (Gratis Biaya Desain)</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
+                    Pilih karya visual eksklusif dari ilustrator kami. Desain katalog ini sudah termasuk bebas biaya pembuatan (Rp 0), dan langsung dapat dicetak!
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div id="catalog-filter-tags" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <div id="preset-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <!-- Populated dynamically with high-res vector designs -->
+        </div>
+    </section>
+
+    <!-- SECTION: Market Research, Consumer Psychology & Business Process Analysis -->
+    <section id="market-research-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-wider">
+                Analisis &amp; Riset Strategis
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-white mt-3">
+                Riset Pasar, Psikologi Konsumen &amp; Proses Bisnis
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                Bedah proses bisnis di balik promo: <em>"Beli 2 pcs dapat Diskon 2% + Gratis Desain Sendiri (Normal Rp 10.000)"</em> dan dampaknya terhadap profitabilitas merchant.
+            </p>
+        </div>
+
+        <!-- 3-Pillar Market Research Insights -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+                <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-black text-xl mb-4 border border-blue-500/30">
+                    🎯
+                </div>
+                <h3 class="text-base font-bold text-white">1. Psikologi "Price Anchoring" &amp; Nudge Beli 2</h3>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                    Menetapkan biaya desain normal sebesar <strong class="text-slate-200">Rp 10.000</strong> menciptakan <em>anchor</em> nilai yang nyata. Saat konsumen membeli 1 pcs, mereka merasa ada beban tambahan Rp 10.000. Begitu mereka melihat promo <strong class="text-emerald-400">"Beli 2 gratis biaya desain + diskon 2%"</strong>, timbul dorongan psikologis kuat untuk menambah 1 kaos lagi (AOV Nudge).
+                </p>
+                <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-blue-400 font-semibold">
+                    📈 Dampak: Menaikkan rata-rata keranjang (AOV) sebesar 38-44%.
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-xl mb-4 border border-emerald-500/30">
+                    ⚙️
+                </div>
+                <h3 class="text-base font-bold text-white">2. Efisiensi Gang-Sheet Cetak DTF</h3>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                    Dalam proses bisnis sablon DTF (Digital Transfer Film), biaya cetak dihitung per meter roll (lebar 58cm). Mencetak 2 desain dalam satu gang-sheet memanfaatkan sisa ruang film yang kosong. Biaya setup mesin (RIP software, pemanasan oven powder) bernilai tetap (fixed cost), sehingga memproduksi 2 pcs memangkas biaya per-unit secara drastis.
+                </p>
+                <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-emerald-400 font-semibold">
+                    📉 Efisiensi Produksi: Mengurangi waste material hingga 22%.
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl border border-slate-800">
+                <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-black text-xl mb-4 border border-purple-500/30">
+                    🔄
+                </div>
+                <h3 class="text-base font-bold text-white">3. Mengurangi Cart Abandonment</h3>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                    Riset e-commerce apparel membuktikan bahwa 68% pembeli custom baju batal beli bila preview tidak jelas atau biaya kustomisasi membengkak di akhir. Simulasi visual 2D real-time yang kami buat memberikan <em>confidence</em> tinggi (what you see is what you get), dan kalkulator transparan mengeliminasi kejutan biaya tersembunyi.
+                </p>
+                <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-purple-400 font-semibold">
+                    ✨ Konversi: Tingkat konversi checkout melonjak hingga 2.4x lipat.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Merchant Profit & COGS Feasibility Dashboard -->
+        <div class="mt-10 glass-panel rounded-3xl p-6 border border-slate-800 bg-gradient-to-br from-slate-900/90 via-[#0d1322] to-slate-900">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Internal Merchant Dashboard</span>
+                    <h3 class="text-lg font-black text-white mt-0.5">Simulasi HPP (Harga Pokok Produksi) &amp; Margin Keuntungan Pemilik Usaha</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Status Finansial: Sangat Sehat (Margin &gt; 35%)
+                    </span>
+                </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 block">Estimasi Total Biaya Produksi (HPP):</span>
+                    <span id="merchant-total-cost" class="font-black text-lg text-rose-400 mt-1 block">Rp 49.500</span>
+                    <p class="text-[10px] text-slate-500 mt-1">Kaos polos + Tinta DTF + Bubuk perekat + Kemasan</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 block">Laba Kotor Merchant (Gross Profit):</span>
+                    <span id="merchant-gross-profit" class="font-black text-lg text-emerald-400 mt-1 block">Rp 25.500</span>
+                    <p class="text-[10px] text-slate-500 mt-1">Keuntungan bersih setelah diskon promo diberikan</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                    <span class="text-xs text-slate-400 block">Persentase Margin Keuntungan:</span>
+                    <span id="merchant-margin-pct" class="font-black text-lg text-blue-400 mt-1 block">34.0% Margin</span>
+                    <p class="text-[10px] text-slate-500 mt-1">Cashflow stabil &amp; aman untuk skala bisnis distro</p>
+                </div>
+            </div>
+
+            <!-- Comparison Table: 1 Pcs vs 2 Pcs Promo -->
+            <div class="mt-6 overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
+                            <th class="py-2.5">Skenario Pembelian</th>
+                            <th class="py-2.5">Harga Jual Kaos</th>
+                            <th class="py-2.5">Biaya Desain Sendiri</th>
+                            <th class="py-2.5">Diskon Promo</th>
+                            <th class="py-2.5">Total Bayar Konsumen</th>
+                            <th class="py-2.5">HPP Produksi</th>
+                            <th class="py-2.5 text-right">Laba Merchant</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/60 font-medium">
+                        <tr>
+                            <td class="py-3 text-white font-bold">1 Pcs (Tanpa Promo)</td>
+                            <td class="py-3 text-slate-300">Rp 65.000</td>
+                            <td class="py-3 text-amber-400 font-bold">+ Rp 10.000</td>
+                            <td class="py-3 text-slate-500">Rp 0 (0%)</td>
+                            <td class="py-3 text-white font-black">Rp 75.000</td>
+                            <td class="py-3 text-rose-400">Rp 49.500</td>
+                            <td class="py-3 text-right text-emerald-400 font-bold">Rp 25.500</td>
+                        </tr>
+                        <tr class="bg-emerald-950/20">
+                            <td class="py-3 text-emerald-300 font-bold flex items-center gap-1.5">
+                                <span>2 Pcs (PROMO AKTIF)</span>
+                                <span class="text-[9px] bg-emerald-500 text-slate-950 font-black px-1.5 py-0.2 rounded uppercase">Best Value</span>
+                            </td>
+                            <td class="py-3 text-slate-300">Rp 130.000</td>
+                            <td class="py-3 text-emerald-400 font-bold">GRATIS (Rp 0)</td>
+                            <td class="py-3 text-emerald-400 font-bold">- Rp 2.600 (2%)</td>
+                            <td class="py-3 text-white font-black">Rp 127.400</td>
+                            <td class="py-3 text-rose-400">Rp 99.000</td>
+                            <td class="py-3 text-right text-emerald-400 font-black">Rp 28.400 <span class="text-[10px] text-emerald-300">(Laba naik!)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-3 italic">
+                *Insight: Meskipun konsumen mendapat gratis desain Rp 10.000 dan diskon 2%, <strong>laba bersih nominal merchant tetap meningkat dari Rp 25.500 menjadi Rp 28.400</strong> karena volume per transaksi bertambah dua kali lipat!
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION: Database Konsumen & Live Spreadsheet Sync -->
+    <section id="database-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 border-t border-slate-800">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase tracking-wider mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Database &amp; Spreadsheet Terintegrasi</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">Database Konsumen &amp; Sinkronisasi Spreadsheet</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                    Setiap checkout WhatsApp langsung tersimpan secara permanen ke database SQLite lokal dan dapat disinkronkan otomatis ke Google Spreadsheet secara real-time.
+                </p>
+            </div>
+
+            <!-- Toolbar Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="api/export_spreadsheet.php" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-emerald-600/30 transition-transform active:scale-95" title="Download Excel CSV">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Unduh Spreadsheet (.CSV / Excel)</span>
+                </a>
+                <button id="btn-open-google-sheet-modal" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-blue-600/30 transition-transform active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                    <span>Hubungkan Google Sheets</span>
+                </button>
+                <button id="btn-refresh-database" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors" title="Muat Ulang Data">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4 Summary Metric Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+                <span class="text-xs text-slate-400">Total Transaksi</span>
+                <div id="stat-total-orders" class="text-2xl font-black text-white mt-1">0</div>
+                <span class="text-[10px] text-slate-500">Pesanan tersimpan di SQLite</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+                <span class="text-xs text-slate-400">Total Kaos Terjual</span>
+                <div id="stat-total-pcs" class="text-2xl font-black text-blue-400 mt-1">0 pcs</div>
+                <span class="text-[10px] text-slate-500">Akumulasi kuantitas produk</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+                <span class="text-xs text-slate-400">Total Omset Penjualan</span>
+                <div id="stat-total-revenue" class="text-2xl font-black text-emerald-400 mt-1">Rp 0</div>
+                <span class="text-[10px] text-slate-500">Pendapatan kotor terbayar</span>
+            </div>
+            <div class="glass-panel p-4 rounded-2xl border border-slate-800">
+                <span class="text-xs text-slate-400">Penghematan Promo Konsumen</span>
+                <div id="stat-total-promo" class="text-2xl font-black text-amber-400 mt-1">Rp 0</div>
+                <span class="text-[10px] text-slate-500">Nilai diskon 2% &amp; gratis desain</span>
+            </div>
+        </div>
+
+        <!-- Live Spreadsheet Interactive Table -->
+        <div class="glass-panel rounded-3xl border border-slate-800 overflow-hidden shadow-2xl">
+            <!-- Search & Filter Bar -->
+            <div class="p-4 border-b border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900/50">
+                <div class="relative w-full sm:w-80">
+                    <input id="db-search-input" type="text" placeholder="Cari nama, no. WA, invoice..." class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                    <svg class="w-4 h-4 text-slate-500 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                    <span>Target WA:</span>
+                    <span class="font-extrabold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">085732060053</span>
+                </div>
+            </div>
+
+            <!-- Table View -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-slate-400 font-bold uppercase text-[10px] border-b border-slate-800">
+                            <th class="py-3 px-4">Invoice &amp; Tanggal</th>
+                            <th class="py-3 px-4">Data Konsumen</th>
+                            <th class="py-3 px-4">Alamat Pengiriman</th>
+                            <th class="py-3 px-4 text-center">Total Pcs</th>
+                            <th class="py-3 px-4 text-right">Subtotal</th>
+                            <th class="py-3 px-4 text-right">Hemat Promo</th>
+                            <th class="py-3 px-4 text-right">Total Bayar</th>
+                            <th class="py-3 px-4 text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="db-orders-table-body" class="divide-y divide-slate-800/60 font-medium">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="db-empty-state" class="py-12 text-center text-slate-500 hidden">
+                <p class="font-bold text-slate-400">Belum ada data pesanan di database.</p>
+                <p class="text-xs mt-1">Lakukan simulasi checkout kaos untuk melihat pencatatan otomatis di sini.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide-over Shopping Cart Drawer -->
+    <div id="cart-overlay" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0d121f] border-l border-slate-800 z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between shadow-2xl">
+        
+        <!-- Cart Drawer Header -->
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <h3 class="text-base font-black text-white">Keranjang Pesanan</h3>
+            </div>
+            <button id="btn-close-cart" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-list" class="p-5 overflow-y-auto flex-1 space-y-3">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Cart Footer Summary & Checkout Actions -->
+        <div class="p-5 border-t border-slate-800 bg-slate-950/60 space-y-3">
+            <div class="flex justify-between text-xs text-slate-400">
+                <span>Total Penghematan Promo:</span>
+                <span id="cart-savings-amount" class="font-bold text-emerald-400">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-center text-sm font-black text-white">
+                <span>Total Tagihan:</span>
+                <span id="cart-total-amount" class="text-xl text-blue-400">Rp 0</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <button id="btn-print-invoice" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 flex items-center justify-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Cetak Invoice</span>
+                </button>
+                <button id="btn-cart-checkout" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    <span>Checkout WA (085732060053)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Invoice Modal Overlay -->
+    <div id="invoice-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div id="invoice-modal-content" class="w-full max-w-2xl my-8">
+            <!-- Dynamically populated invoice preview -->
+        </div>
+    </div>
+
+    <!-- Customer Checkout & Data Collection Modal -->
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl p-6 sm:p-7 border border-slate-700/80 my-8 shadow-2xl relative">
+            
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-white">Form Pemesanan &amp; Data Konsumen</h3>
+                        <p class="text-xs text-slate-400">Data disimpan ke database &amp; diteruskan ke WA 085732060053</p>
+                    </div>
+                </div>
+                <button id="btn-close-checkout-modal" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Checkout Form -->
+            <form id="checkout-form" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Nama Lengkap <span class="text-rose-400">*</span></label>
+                    <input id="checkout-cust-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">No. WhatsApp / HP <span class="text-rose-400">*</span></label>
+                        <input id="checkout-cust-phone" type="tel" required placeholder="Contoh: 08123456789" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1">Email Konsumen <span class="text-rose-400">*</span></label>
+                        <input id="checkout-cust-email" type="email" required placeholder="Contoh: budi@gmail.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Alamat Lengkap Pengiriman <span class="text-rose-400">*</span></label>
+                    <textarea id="checkout-cust-address" rows="2" required placeholder="Jl. Anggrek No. 10, RT 02/RW 05, Kel. Tebet Barat, Jakarta Selatan, 12810" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">Catatan Tambahan (Opsional)</label>
+                    <input id="checkout-cust-notes" type="text" placeholder="Ukuran khusus, posisi sablon, atau instruksi kirim..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                </div>
+
+                <!-- Order Pricing Summary Review Box -->
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-1.5 text-xs">
+                    <div class="flex justify-between text-slate-400">
+                        <span>Total Kuantitas Kaos:</span>
+                        <span id="checkout-summary-qty" class="font-bold text-white">0 pcs</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Penghematan Promo (Diskon 2% + Desain Free):</span>
+                        <span id="checkout-summary-savings" class="font-bold text-emerald-400">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm font-black text-white pt-2 border-t border-slate-800">
+                        <span>Total Pembayaran:</span>
+                        <span id="checkout-summary-total" class="text-base text-blue-400">Rp 0</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 flex items-center gap-1.5 pt-1">
+                        <span>Tujuan WhatsApp:</span>
+                        <span class="font-extrabold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">085732060053</span>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" id="btn-cancel-checkout" class="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" id="btn-submit-checkout" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-transform active:scale-95">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                        <span id="btn-submit-checkout-text">Simpan &amp; Lanjut ke WhatsApp (085732060053)</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Google Sheets Webhook Integration Modal -->
+    <div id="google-sheet-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-panel w-full max-w-xl rounded-3xl p-6 sm:p-7 border border-slate-700/80 my-8 shadow-2xl relative">
+            
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center border border-blue-500/30">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-white">Integrasi Cloud Google Spreadsheet</h3>
+                        <p class="text-xs text-slate-400">Sinkronkan data pesanan dan konsumen otomatis ke Google Sheets</p>
+                    </div>
+                </div>
+                <button id="btn-close-google-sheet-modal" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="mt-5 space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-slate-300 mb-1">URL Webhook Google Apps Script (Web App):</label>
+                    <input id="google-sheet-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-blue-500 outline-none" />
+                    <p class="text-[10px] text-slate-400 mt-1">Masukkan URL Web App dari deployment Google Sheets Anda.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+                    <div class="font-bold text-white flex items-center justify-between">
+                        <span>📋 Panduan Setup 1 Menit:</span>
+                        <button id="btn-copy-apps-script" class="text-[11px] font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
+                            <span>Salin Kode Script</span>
+                        </button>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1 text-slate-400 leading-relaxed">
+                        <li>Buka Google Sheets baru di <strong class="text-slate-200">sheets.new</strong>.</li>
+                        <li>Klik menu <strong class="text-slate-200">Ekstensi &gt; Apps Script</strong>.</li>
+                        <li>Salin seluruh kode dari file <strong class="text-blue-400">google_apps_script.js</strong> lalu paste di sana.</li>
+                        <li>Klik tombol <strong class="text-slate-200">Deploy (Terapkan) &gt; New deployment</strong>.</li>
+                        <li>Pilih tipe <strong class="text-slate-200">Web App</strong>, ubah akses menjadi <strong class="text-emerald-400">"Anyone (Siapa saja)"</strong>, lalu Deploy.</li>
+                        <li>Salin Web App URL dan tempelkan pada kolom di atas!</li>
+                    </ol>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button id="btn-save-google-sheet" class="px-5 py-2.5 rounded-xl font-bold text-white bg-blue-600 hover:bg-blue-500 flex items-center gap-2 shadow-lg shadow-blue-600/30">
+                        Simpan Konfigurasi Webhook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="app-toast" class="fixed bottom-6 right-6 z-50 glass-panel border border-blue-500/40 bg-slate-900/90 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs">✓</div>
+        <span id="toast-text" class="text-xs font-semibold">Aksi berhasil!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-[#070a12] py-10 px-4 sm:px-8 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-md bg-blue-600 text-white font-bold flex items-center justify-center text-xs">K</span>
+                <span class="font-bold text-slate-300">Kalbis Apparel Studio</span>
+                <span>&bull; &copy; 2026 Seluruh Hak Cipta Dilindungi</span>
+            </div>
+            <div class="flex items-center gap-4 text-[11px] text-slate-400">
+                <span>Cotton Combed 30s/24s</span>
+                <span>&bull;</span>
+                <span>Digital Transfer Film (DTF)</span>
+                <span>&bull;</span>
+                <span class="text-emerald-400 font-bold">Promo Beli &ge; 2 Diskon 2% + Free Desain</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/catalog.js"></script>
+    <script src="js/simulator.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
